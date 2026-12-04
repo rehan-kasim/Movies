@@ -166,33 +166,58 @@ function showError(error) {
   document.getElementById("message").textContent = text;
 }
 
+const pill = document.createElement("div");
+pill.className = "absolute top-0 left-0 h-20 px-4 rounded-full bg-black opacity-0 transition-all duration-500 ease-out";
+
 function showCategories() {
   const box = document.getElementById("categories");
   box.innerHTML = "";
+  box.appendChild(pill);
 
   addCategoryButton(box, "", "All");
 
   for (let genre of genres) {
     addCategoryButton(box, genre.id, genre.name);
-  }
+  };
+
+  highlightCategory();
 }
 
 function addCategoryButton(box, id, name) {
   const categoryButton = document.createElement("button");
   categoryButton.textContent = name;
-  categoryButton.className = "whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium cursor-pointer transition ";
-
-  if (searchText === "" && id === selectedGenre) {
-    categoryButton.className += "bg-black text-white";
-  } else {
-    categoryButton.className += "text-gray-500 hover:text-black";
-  }
+  categoryButton.dataset.genre = id;
+  categoryButton.className = "relative whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium cursor-pointer transition-colors duration-300 text-gray-500 hover:text-black";
 
   categoryButton.onclick = function () {
-    selectCategory(id);
+      selectCategory(id);
+    }
+  
+  box.appendChild(categoryButton);
+}
+
+function highlightCategory() {
+  let selected = null;
+
+  for (let button of document.querySelectorAll("#categories button")) {
+    const isSelected = searchText === "" && button.dataset.genre === String(selectedGenre);
+
+    button.classList.toggle("text-white", isSelected);
+    button.classList.toggle("text-gray-500", !isSelected);
+    button.classList.toggle("hover:text-black", !isSelected);
+
+    if (isSelected) selected = button;
   }
 
-  box.appendChild(categoryButton);
+  if (selected === null) {
+    pill.style.opacity = 0; //searching
+    return;
+  }
+
+  pill.style.opacity = 1;
+  pill.style.width = selected.offsetWidth + "px";
+  pill.style.transform = "translateX(" + selected.offsetLeft + "px)";
+  selected.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
 }
 
 function selectCategory(id) {
@@ -201,7 +226,7 @@ function selectCategory(id) {
   searchText = "";
   document.getElementById("searchInput").value = "";
 
-  showCategories();
+  highlightCategory();
   window.scrollTo(0,  0);
   loadMovies(1);
 }
@@ -215,7 +240,7 @@ function searchMovies() {
     if (text !== searchText) {
       searchText = text;
       selectedGenre = "";
-      showCategories();
+      highlightCategory();
       window.scrollTo(0, 0);
       loadMovies(1);
     }
