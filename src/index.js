@@ -167,7 +167,7 @@ function showError(error) {
 }
 
 const pill = document.createElement("div");
-pill.className = "absolute top-0 left-0 h-20 px-4 rounded-full bg-black opacity-0 transition-all duration-500 ease-out";
+pill.className = "absolute top-0 left-0 h-8 px-4 rounded-full bg-black opacity-0 transition-all duration-500 ease-out";
 
 function showCategories() {
   const box = document.getElementById("categories");
