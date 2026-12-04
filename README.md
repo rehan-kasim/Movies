@@ -3,7 +3,7 @@ A movie Catalog made using TMBD api
 ## About
 A movie catalog website where you can search for movies and watch there trailer.Its my first project using Zed, Switching from vscode.
 ### Some cool photos
-![why r u reading the readme raw](https://user-cdn.hackclub-assets.com/01a1b5bf-de08-7a19-b3d1-0be35bcd1078/Capture.PNG)
+![why r u reading the readme raw](https://cdn.hackclub.com/01a24096-be5f-735e-8513-3ae08734e242/0fa0adec-df72-43e8-994d-75a74104edcf.png)
 ## Made using
 * Vite
 * Javascript
@@ -27,4 +27,3 @@ A movie catalog website where you can search for movies and watch there trailer.
 * Open A issue or ask any ai
 ## License
 This project is licensed under the MIT License - see the LICENSE file for details
-* this readme is not final
