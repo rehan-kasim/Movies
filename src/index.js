@@ -4,8 +4,7 @@ const grid = document.getElementById('movieGrid');
 const message = document.getElementById("message");
 const button = document.getElementById("loadMoreButton");
 
-const API_KEY = import.meta.env.VITE_API;
-const API_URL = "https://api.themoviedb.org/3";
+const API_URL = "/api/tmdb";
 const IMAGE_URL = "https://image.tmdb.org/t/p/w500";
 
 let genres = [];
@@ -73,10 +72,10 @@ async function loadMovies(page) {
 
 function getMovieUrl(page){
   if (searchText !== "") {
-    return API_URL + "/search/movie?api_key=" + API_KEY + "&query=" + encodeURIComponent(searchText) + "&page=" + page;
+    return API_URL + "?path=/search/movie&query=" + encodeURIComponent(searchText) + "&page=" + page;
   }
 
-  let url = API_URL + "/discover/movie?api_key=" + API_KEY + "&sort_by=popularity.desc&page=" + page;
+  let url = API_URL + "?path=/discover/movie&sort_by=popularity.desc&page=" + page;
 
   if (selectedGenre !== "") {
      url += "&with_genres=" + selectedGenre;
@@ -284,7 +283,7 @@ function closePopup() {
 
 async function startApp() {
   try {
-    const data = await fetchData(API_URL + "/genre/movie/list?api_key=" + API_KEY);
+    const data = await fetchData(API_URL + "?path=/genre/movie/list");
     genres = data.genres;
   } catch (error) {
     showError(error)
